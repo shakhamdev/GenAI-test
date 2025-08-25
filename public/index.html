@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Script to PPT Video Automation</title>
+    <link rel="stylesheet" href="css/main.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+</head>
+<body>
+    <div class="container">
+        <!-- Header Section -->
+        <header class="header">
+            <div class="header-content">
+                <h1 class="main-title">Script to PPT Video Automation</h1>
+                <p class="subtitle">Transform your scripts into professional presentations with animations</p>
+            </div>
+        </header>
+
+        <!-- Main Workflow Section -->
+        <main class="main-content">
+            <!-- Step 1: Script Input -->
+            <section class="workflow-step" id="step1">
+                <div class="step-header">
+                    <div class="step-number">1</div>
+                    <h2>Input Your Script</h2>
+                </div>
+                <div class="step-content">
+                    <div class="input-group">
+                        <label for="rawScript">Raw Script:</label>
+                        <textarea 
+                            id="rawScript" 
+                            placeholder="Paste your raw script here...&#10;&#10;Example:&#10;Welcome to our presentation about artificial intelligence. AI is transforming industries worldwide. Machine learning algorithms are becoming more sophisticated. The future of AI looks promising with new developments in neural networks."
+                            rows="8"
+                        ></textarea>
+                    </div>
+                    <div class="input-group">
+                        <label for="presentationTitle">Presentation Title:</label>
+                        <input type="text" id="presentationTitle" placeholder="Enter presentation title">
+                    </div>
+                    <div class="input-group">
+                        <label for="theme">Theme:</label>
+                        <select id="theme">
+                            <option value="professional">Professional</option>
+                            <option value="creative">Creative</option>
+                            <option value="minimal">Minimal</option>
+                            <option value="corporate">Corporate</option>
+                        </select>
+                    </div>
+                    <button class="btn btn-primary" onclick="refineScript()">Refine Script & Generate Slides</button>
+                <button class="btn btn-secondary" onclick="testSlideGeneration()" style="margin-left: 10px;">🧪 Test Slide Display</button>
+                <button class="btn btn-secondary" onclick="alert('Inline test works!')" style="margin-left: 10px;">🔧 Inline Test</button>
+                </div>
+            </section>
+
+            <!-- Step 2: Script Refinement -->
+            <section class="workflow-step" id="step2" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">2</div>
+                    <h2>Script Refinement</h2>
+                </div>
+                <div class="step-content">
+                    <div class="refinement-result">
+                        <h3>Refined Script:</h3>
+                        <div class="script-display" id="refinedScript"></div>
+                    </div>
+                    <div class="slides-preview">
+                        <h3>Generated Slides:</h3>
+                        <div class="slides-container" id="slidesContainer"></div>
+                    </div>
+                    <button class="btn btn-primary" onclick="generatePPT()">Generate PPT with Animations</button>
+                </div>
+            </section>
+
+            <!-- Step 3: PPT Generation -->
+            <section class="workflow-step" id="step3" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">3</div>
+                    <h2>PPT Generation</h2>
+                </div>
+                <div class="step-content">
+                    <div class="ppt-status">
+                        <div class="status-indicator">
+                            <div class="spinner"></div>
+                            <span>Generating PowerPoint with GSAP animations...</span>
+                        </div>
+                    </div>
+                    <div class="ppt-preview" id="pptPreview" style="display: none;">
+                        <h3>PPT Preview:</h3>
+                        <iframe id="pptFrame" width="100%" height="400"></iframe>
+                        <button class="btn btn-secondary" onclick="viewPPTFullscreen()">View Fullscreen</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 4: Voiceover Generation -->
+            <section class="workflow-step" id="step4" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">4</div>
+                    <h2>Voiceover Generation</h2>
+                </div>
+                <div class="step-content">
+                    <div class="voiceover-controls">
+                        <h3>Voiceover Settings:</h3>
+                        <div class="input-group">
+                            <label for="voiceType">Voice Type:</label>
+                            <select id="voiceType">
+                                <option value="male">Male</option>
+                                <option value="female">Female</option>
+                                <option value="neutral">Neutral</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="speechRate">Speech Rate:</label>
+                            <input type="range" id="speechRate" min="0.5" max="2" step="0.1" value="1">
+                            <span id="speechRateValue">1.0x</span>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateVoiceovers()">Generate Voiceovers</button>
+                    <div class="voiceover-progress" id="voiceoverProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="progressFill"></div>
+                        </div>
+                        <span id="progressText">0% Complete</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 5: Video Recording -->
+            <section class="workflow-step" id="step5" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">5</div>
+                    <h2>PPT Video Recording</h2>
+                </div>
+                <div class="step-content">
+                    <div class="recording-controls">
+                        <h3>Recording Settings:</h3>
+                        <div class="input-group">
+                            <label for="videoQuality">Video Quality:</label>
+                            <select id="videoQuality">
+                                <option value="720p">720p HD</option>
+                                <option value="1080p" selected>1080p Full HD</option>
+                                <option value="4k">4K Ultra HD</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="frameRate">Frame Rate:</label>
+                            <select id="frameRate">
+                                <option value="24">24 fps</option>
+                                <option value="30" selected>30 fps</option>
+                                <option value="60">60 fps</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="startVideoRecording()">Start Video Recording</button>
+                    <div class="recording-status" id="recordingStatus" style="display: none;">
+                        <div class="recording-indicator">
+                            <div class="recording-dot"></div>
+                            <span>Recording in progress...</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 6: HeyGen Videos -->
+            <section class="workflow-step" id="step6" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">6</div>
+                    <h2>HeyGen Intro/Outro Videos</h2>
+                </div>
+                <div class="step-content">
+                    <div class="heygen-settings">
+                        <h3>Video Settings:</h3>
+                        <div class="input-group">
+                            <label for="videoStyle">Video Style:</label>
+                            <select id="videoStyle">
+                                <option value="professional">Professional</option>
+                                <option value="casual">Casual</option>
+                                <option value="energetic">Energetic</option>
+                                <option value="calm">Calm</option>
+                            </select>
+                        </div>
+                        <div class="input-group">
+                            <label for="videoDuration">Duration (seconds):</label>
+                            <input type="number" id="videoDuration" min="5" max="30" value="10">
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="generateHeyGenVideos()">Generate HeyGen Videos</button>
+                    <div class="heygen-progress" id="heygenProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="heygenProgressFill"></div>
+                        </div>
+                        <span id="heygenProgressText">Generating videos...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Step 7: Final Video -->
+            <section class="workflow-step" id="step7" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">7</div>
+                    <h2>Final Video Assembly</h2>
+                </div>
+                <div class="step-content">
+                    <div class="final-settings">
+                        <h3>Output Settings:</h3>
+                        <div class="input-group">
+                            <label for="outputName">Output Filename:</label>
+                            <input type="text" id="outputName" placeholder="final_presentation">
+                        </div>
+                        <div class="input-group">
+                            <label for="finalQuality">Final Quality:</label>
+                            <select id="finalQuality">
+                                <option value="high">High Quality</option>
+                                <option value="medium" selected>Medium Quality</option>
+                                <option value="low">Low Quality (Faster)</option>
+                            </select>
+                        </div>
+                    </div>
+                    <button class="btn btn-success" onclick="combineFinalVideo()">Create Final Video</button>
+                    <div class="final-progress" id="finalProgress" style="display: none;">
+                        <div class="progress-bar">
+                            <div class="progress-fill" id="finalProgressFill"></div>
+                        </div>
+                        <span id="finalProgressText">Combining videos...</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Results Section -->
+            <section class="results-section" id="resultsSection" style="display: none;">
+                <div class="step-header">
+                    <div class="step-number">✓</div>
+                    <h2>Video Creation Complete!</h2>
+                </div>
+                <div class="step-content">
+                    <div class="success-message">
+                        <h3>🎉 Your video has been created successfully!</h3>
+                        <p>Download your final video below:</p>
+                        <div class="download-section">
+                            <a href="#" id="downloadLink" class="btn btn-success">Download Final Video</a>
+                        </div>
+                        <div class="video-info">
+                            <h4>Video Details:</h4>
+                            <ul>
+                                <li><strong>Duration:</strong> <span id="videoDuration">--</span></li>
+                                <li><strong>Resolution:</strong> <span id="videoResolution">--</span></li>
+                                <li><strong>File Size:</strong> <span id="videoSize">--</span></li>
+                                <li><strong>Format:</strong> MP4</li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+
+        <!-- Progress Bar -->
+        <div class="overall-progress">
+            <div class="progress-container">
+                <div class="progress-bar">
+                    <div class="progress-fill" id="overallProgressFill"></div>
+                </div>
+                <span class="progress-text" id="overallProgressText">Step 1 of 7</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Modal -->
+    <div class="modal" id="loadingModal">
+        <div class="modal-content">
+            <div class="spinner"></div>
+            <h3 id="modalTitle">Processing...</h3>
+            <p id="modalMessage">Please wait while we process your request.</p>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
